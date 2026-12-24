@@ -1,0 +1,5 @@
+@import 'typeface-montserrat';
+@import 'typeface-merriweather';
+@import 'prismjs/themes/prism.css';
+article section img, article section iframe {max-width:100%;height:auto}
+article section iframe {width:100%;aspect-ratio:16/9}

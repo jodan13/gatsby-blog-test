@@ -1,3 +1,18 @@
+# Local build with React and esbuild
+
+Use Node.js 24 and Yarn Classic where applicable. The build replaces the generated public directory. The preview listens on loopback only. Rebuild after edits.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm test
+npm run serve
+```
+
+The blog uses local Markdown, Sharp, RSS and Decap CMS. Verify Git Gateway separately before publishing.
+
+## Original Gatsby starter documentation (historical)
+
 <!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
 <p align="center">
   <a href="https://www.gatsbyjs.org">

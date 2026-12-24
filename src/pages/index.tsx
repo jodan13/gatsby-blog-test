@@ -1,6 +1,5 @@
-// Gatsby supports TypeScript natively!
 import React from "react"
-import { PageProps, Link, graphql } from "gatsby"
+import { Link } from "../components/link"
 
 import Bio from "../components/bio"
 import Layout from "../components/layout"
@@ -30,7 +29,7 @@ type Data = {
   }
 }
 
-const BlogIndex = ({ data, location }: PageProps<Data>) => {
+const BlogIndex = ({ data, location }: { data: Data, location: { pathname: string } }) => {
   const siteTitle = data.site.siteMetadata.title
   const posts = data.allMarkdownRemark.edges
 
@@ -56,10 +55,7 @@ const BlogIndex = ({ data, location }: PageProps<Data>) => {
             </header>
             <section>
               <p
-                dangerouslySetInnerHTML={{
-                  __html: node.frontmatter.description || node.excerpt,
-                }}
-              />
+                >{node.frontmatter.description || node.excerpt}</p>
             </section>
           </article>
         )
@@ -69,28 +65,3 @@ const BlogIndex = ({ data, location }: PageProps<Data>) => {
 }
 
 export default BlogIndex
-
-export const pageQuery = graphql`
-  query {
-    site {
-      siteMetadata {
-        title
-      }
-    }
-    allMarkdownRemark(sort: { fields: [frontmatter___date], order: DESC }) {
-      edges {
-        node {
-          excerpt
-          fields {
-            slug
-          }
-          frontmatter {
-            date(formatString: "MMMM DD, YYYY")
-            title
-            description
-          }
-        }
-      }
-    }
-  }
-`
